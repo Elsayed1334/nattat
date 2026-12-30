@@ -87,7 +87,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 /* touch controls */
 #touch{position:absolute;inset:0;pointer-events:none}
 #stickBase{position:absolute;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),rgba(255,255,255,.03) 65%,transparent 70%);border:2px solid rgba(255,255,255,.18);transform:translate(-50%,-50%);opacity:0;transition:opacity .18s;pointer-events:none}
+#stickBase{left:calc(96px + env(safe-area-inset-left));bottom:calc(96px + env(safe-area-inset-bottom));top:auto;transform:translate(-50%,50%);opacity:.55}
 #stickBase.on{opacity:1}
+#stickHint{position:absolute;left:calc(96px + env(safe-area-inset-left));bottom:calc(190px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:13px;font-weight:800;color:#ffe3b8;background:rgba(16,11,30,.8);border:1px solid rgba(255,214,150,.3);border-radius:999px;padding:5px 12px;white-space:nowrap;opacity:0;transition:opacity .4s}
+#stickHint.on{opacity:1}
 #stickKnob{position:absolute;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe6b8,#f0a13f 60%,#c9772a);box-shadow:0 6px 16px rgba(0,0,0,.45);transform:translate(-50%,-50%);opacity:0;transition:opacity .18s;pointer-events:none}
 #stickKnob.on{opacity:.95}
 .tbtn{position:absolute;pointer-events:auto;display:grid;place-items:center;border-radius:50%;border:2px solid rgba(255,214,150,.35);background:radial-gradient(circle at 35% 30%,rgba(255,230,184,.32),rgba(240,161,63,.22) 60%,rgba(140,70,20,.28));box-shadow:0 8px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(6px);transition:transform .08s,filter .08s;touch-action:none}
@@ -243,7 +246,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 
   <!-- TOUCH -->
   <div id="touch" class="off">
-    <div id="stickBase"></div><div id="stickKnob"></div>
+    <div id="stickBase"></div><div id="stickKnob"></div><div id="stickHint">اسحب هنا للحركة</div>
     <button class="tbtn" id="btnSpin" aria-label="دوران">
       <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 8.5 6" fill="none" stroke="#fff6e0" stroke-width="2.4" stroke-linecap="round"/><path d="M20.5 3v6h-6" fill="none" stroke="#fff6e0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
