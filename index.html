@@ -86,19 +86,18 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 
 /* touch controls */
 #touch{position:absolute;inset:0;pointer-events:none}
-#stickBase{position:absolute;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),rgba(255,255,255,.03) 65%,transparent 70%);border:2px solid rgba(255,255,255,.18);transform:translate(-50%,-50%);opacity:0;transition:opacity .18s;pointer-events:none}
-#stickBase{left:calc(96px + env(safe-area-inset-left));bottom:calc(96px + env(safe-area-inset-bottom));top:auto;transform:translate(-50%,50%);opacity:.55}
-#stickBase.on{opacity:1}
-#stickBase.latched{border-color:rgba(255,200,97,.85);box-shadow:0 0 0 6px rgba(255,200,97,.12),0 0 26px rgba(255,180,60,.35)}
-#stickHint{position:absolute;left:calc(96px + env(safe-area-inset-left));bottom:calc(190px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:13px;font-weight:800;color:#ffe3b8;background:rgba(16,11,30,.8);border:1px solid rgba(255,214,150,.3);border-radius:999px;padding:5px 12px;white-space:nowrap;opacity:0;transition:opacity .4s}
-#stickHint.on{opacity:1}
-#stickKnob{position:absolute;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe6b8,#f0a13f 60%,#c9772a);box-shadow:0 6px 16px rgba(0,0,0,.45);transform:translate(-50%,-50%);opacity:0;transition:opacity .18s;pointer-events:none}
-#stickKnob.on{opacity:.95}
+#touch .side{position:absolute;top:96px;bottom:0;width:50%;pointer-events:none;opacity:0;transition:opacity .12s;background:radial-gradient(ellipse at center,rgba(255,214,150,.15),transparent 72%)}
+#touch .side.on{opacity:1}
+#sideL{left:0}
+#sideR{right:0}
+#btnWalk{left:calc(18px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));width:70px;height:70px;flex-direction:column;gap:1px;opacity:.92}
+#btnWalk span{font-size:11px;font-weight:800;line-height:1}
+#btnWalk.on{background:radial-gradient(circle at 35% 30%,rgba(255,225,150,.62),rgba(240,161,63,.48));border-color:rgba(255,214,150,.95);box-shadow:0 0 0 5px rgba(255,200,97,.18),0 0 22px rgba(255,180,60,.42)}
 .tbtn{position:absolute;pointer-events:auto;display:grid;place-items:center;border-radius:50%;border:2px solid rgba(255,214,150,.35);background:radial-gradient(circle at 35% 30%,rgba(255,230,184,.32),rgba(240,161,63,.22) 60%,rgba(140,70,20,.28));box-shadow:0 8px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(6px);transition:transform .08s,filter .08s;touch-action:none}
 .tbtn:active,.tbtn.press{transform:scale(.92);filter:brightness(1.25)}
 .tbtn svg{width:42%;height:42%;opacity:.95}
 #btnJump{right:calc(18px + env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom));width:112px;height:112px}
-#btnSpin{right:calc(142px + env(safe-area-inset-right));bottom:calc(74px + env(safe-area-inset-bottom));width:82px;height:82px}
+#btnSpin{right:calc(150px + env(safe-area-inset-right));bottom:calc(96px + env(safe-area-inset-bottom));width:78px;height:78px}
 #touch.off{display:none}
 
 /* misc */
@@ -149,7 +148,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
     </div>
   </div>
 
-  <div id="tut"><span class="k">←↑↓→</span><span id="tutTxt">تحرّك للبدء</span></div>
+  <div id="tut"><span class="k">←↑↓→</span><span id="tutTxt">اضغط يمين أو يسار الشاشة للحركة</span></div>
   <div id="toast"></div>
 
   <!-- MAIN MENU -->
@@ -184,7 +183,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
         <button class="btn ghost small" id="btnLevels">المراحل</button>
         <button class="btn ghost small" id="btnSettings">الإعدادات</button>
       </div>
-      <div class="hint">اسحب بإصبعك لتدوير الكاميرا • عصا التحكم للحركة • زر القفز والدوران</div>
+      <div class="hint">اضغط يمين أو يسار الشاشة للحركة • زر «مشي» يمشّي لوحده • زر القفز على اليمين</div>
     </div>
   </div>
 
@@ -203,7 +202,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
     <div class="scrim"></div>
     <div class="inner">
       <div class="big">الإعدادات</div>
-      <div class="setting"><span>طريقة الحركة</span><div class="seg" data-seg="moveMode"><button data-v="latch">مثبّتة</button><button data-v="stick">عصا</button></div></div>
       <div class="setting"><span>الموسيقى</span><div class="seg" data-seg="music"><button data-v="1">تشغيل</button><button data-v="0">إيقاف</button></div></div>
       <div class="setting"><span>المؤثرات</span><div class="seg" data-seg="sfx"><button data-v="1">تشغيل</button><button data-v="0">إيقاف</button></div></div>
       <div class="setting"><span>جودة الرسم</span><div class="seg" data-seg="quality"><button data-v="high">عالية</button><button data-v="auto">تلقائي</button><button data-v="low">خفيفة</button></div></div>
@@ -257,10 +255,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 
   <!-- TOUCH -->
   <div id="touch" class="off">
-    <div id="stickBase"></div><div id="stickKnob"></div><div id="stickHint">اسحب هنا للحركة</div>
+    <div class="side" id="sideL"></div><div class="side" id="sideR"></div>
     <button class="tbtn" id="btnSpin" aria-label="دوران">
       <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 8.5 6" fill="none" stroke="#fff6e0" stroke-width="2.4" stroke-linecap="round"/><path d="M20.5 3v6h-6" fill="none" stroke="#fff6e0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
+    <button class="tbtn" id="btnWalk" aria-label="مشي تلقائي"><svg viewBox="0 0 24 24"><path d="M13 3.2a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM11 8.6l2.2-1.1 2 3.3 2.4.9-.6 1.8-3.2-1.2-1-1.5-1 4.6 2.5 2.4 1.2 3.4-1.8.6-1-2.8-3.2-2.9-.4-3.2-1.7 2.2-2.2-.4 2.3-3.6z" fill="#fff6e0"/></svg><span>مشي</span></button>
     <button class="tbtn" id="btnJump" aria-label="قفز">
       <svg viewBox="0 0 24 24"><path d="M12 4l7 8h-4v8h-6v-8H5z" fill="#fff6e0"/></svg>
     </button>
