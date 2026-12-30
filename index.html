@@ -67,6 +67,18 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b0f1c;font
 .lv:active{transform:scale(.94)}
 .lv.locked{opacity:.32;color:#9c93b8;border-color:rgba(255,255,255,.07)}
 .lv.done{border-color:rgba(255,200,97,.65);background:linear-gradient(180deg,rgba(96,70,128,.95),rgba(56,38,86,.95))}
+.lv[data-arch]::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:16px;height:4px;border-radius:2px;background:#8b7fb0}
+.lv[data-arch="sprint"]::before{background:#6ec6ff}
+.lv[data-arch="islands"]::before{background:#4fd1a5}
+.lv[data-arch="tower"]::before{background:#c48bff}
+.lv[data-arch="planks"]::before{background:#d8a05a}
+.lv[data-arch="river"]::before{background:#3fa9d8}
+.lv[data-arch="tunnel"]::before{background:#8b8b9e}
+.lv[data-arch="gauntlet"]::before{background:#e2604f}
+.lv[data-arch="split"]::before{background:#ffd166}
+.lv[data-arch="climb"]::before{background:#7bd66b}
+.lv[data-arch="arena"]::before{background:#ff7ab8}
+.lv.locked[data-arch]::before{opacity:.45}
 .lv .st{position:absolute;bottom:4px;display:flex;gap:2px}
 .lv .st i{width:5px;height:5px;border-radius:50%;background:#4d4169}
 .lv .st i.f{background:#ffc861}
