@@ -48,7 +48,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b0f1c;font
 .btn.ghost{background:linear-gradient(180deg,rgba(58,48,88,.92),rgba(38,30,62,.92));color:#ffe9c9;box-shadow:0 5px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);border:1px solid rgba(255,214,150,.2)}
 .btn.small{font-size:16px;padding:12px 20px;min-width:150px;border-radius:14px}
 .btn:disabled{filter:grayscale(.7) brightness(.75);cursor:default}
-.btn .tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#2a1d4a;color:#ffd9a8;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid rgba(255,214,150,.3);white-space:nowrap}
+.btn .tag{position:absolute;z-index:3;top:-9px;left:50%;transform:translateX(-50%);background:#2a1d4a;color:#ffd9a8;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid rgba(255,214,150,.3);white-space:nowrap}
 
 .hint{font-size:13.5px;color:#c9bfe0;opacity:.85;font-weight:600;line-height:1.7}
 .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
@@ -149,6 +149,65 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
   .heart{width:19px;height:19px}
 }
 @media (max-height:620px){.logo h1{font-size:48px}.logo .mark{width:78px;height:78px}.btn{font-size:17px;padding:12px 24px;min-width:190px}.screen{gap:12px}}
+</style>
+
+<style id="fx-style">
+/* ---------- tokens ---------- */
+:root{--fx-ease:cubic-bezier(.22,1.1,.36,1);--fx-glass:rgba(24,16,44,.55);--fx-edge:rgba(255,214,150,.22)}
+@keyframes fxIn{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fxShine{0%{transform:translateX(-120%) skewX(-18deg)}60%,100%{transform:translateX(220%) skewX(-18deg)}}
+@keyframes fxPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,190,80,.35)}50%{box-shadow:0 0 26px 6px rgba(255,190,80,.22)}}
+
+/* ---------- liquid glass surfaces ---------- */
+.screen>.inner{isolation:isolate}
+#scrWin .inner,#scrPause .inner,#scrSettings .inner,#scrChars .inner,#scrLevels .inner{
+  background:linear-gradient(180deg,rgba(46,32,78,.62),rgba(18,12,34,.72));
+  backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);
+  border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:22px 18px 20px;
+  box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.35);
+  position:relative;overflow:hidden}
+#scrWin .inner::before,#scrPause .inner::before,#scrSettings .inner::before,#scrChars .inner::before,#scrLevels .inner::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 70% at 20% -10%,rgba(255,255,255,.16),rgba(255,255,255,0) 55%);
+  mix-blend-mode:screen}
+
+.pill{background:linear-gradient(180deg,rgba(40,28,68,.62),rgba(16,12,30,.66));border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:0 8px 22px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.22)}
+.stat{background:linear-gradient(180deg,rgba(46,32,78,.62),rgba(18,12,34,.66));border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px rgba(0,0,0,.35)}
+
+/* ---------- buttons: gradient ring + shine sweep ---------- */
+.btn{overflow:hidden;transition:transform .16s var(--fx-ease),box-shadow .16s var(--fx-ease),filter .2s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));
+  animation:fxShine 3.6s var(--fx-ease) infinite;opacity:.5}
+.btn.ghost::after{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.18),rgba(255,255,255,0));opacity:.7}
+.btn:active{transform:translateY(3px) scale(.985)}
+.btn.ghost{background:linear-gradient(180deg,rgba(58,48,88,.55),rgba(28,22,50,.62));
+  backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 5px 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.22)}
+#btnPlay{animation:fxPulse 3.2s ease-in-out infinite}
+
+.fx-ripple{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);
+  background:radial-gradient(circle,rgba(255,255,255,.65),rgba(255,255,255,0) 70%);
+  animation:fxRip .6s ease-out forwards}
+@keyframes fxRip{to{transform:scale(1);opacity:0}}
+
+/* ---------- rolling digits ---------- */
+.nf{display:inline-flex;overflow:hidden;height:1em;line-height:1;vertical-align:-0.08em;font-variant-numeric:tabular-nums}
+.nfcol{display:flex;flex-direction:column;transition:transform .55s var(--fx-ease)}
+.nfcol>span{height:1em;line-height:1}
+
+/* ---------- menu backdrop ---------- */
+.fx-bg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.9}
+#scrMenu .scrim{z-index:0}
+#scrMenu .inner{z-index:2}
+#scrMenu .scrim{background:radial-gradient(120% 80% at 50% 0%,rgba(20,10,40,.25),rgba(8,6,18,.78) 72%),linear-gradient(180deg,rgba(10,6,24,.4),rgba(6,4,14,.82))}
+.chr{transition:transform .16s var(--fx-ease),box-shadow .16s var(--fx-ease)}
+.chr:active{transform:scale(.95)}
+.chr.sel{box-shadow:0 0 0 2px rgba(255,190,80,.7),0 10px 26px rgba(255,150,60,.3)}
 </style>
 </head>
 <body>
