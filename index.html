@@ -48,7 +48,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b0f1c;font
 .btn.ghost{background:linear-gradient(180deg,rgba(58,48,88,.92),rgba(38,30,62,.92));color:#ffe9c9;box-shadow:0 5px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);border:1px solid rgba(255,214,150,.2)}
 .btn.small{font-size:16px;padding:12px 20px;min-width:150px;border-radius:14px}
 .btn:disabled{filter:grayscale(.7) brightness(.75);cursor:default}
-.btn .tag{position:absolute;z-index:3;top:-9px;left:50%;transform:translateX(-50%);background:#2a1d4a;color:#ffd9a8;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid rgba(255,214,150,.3);white-space:nowrap}
+.btn .tag{display:none;position:absolute;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.45);top:-9px;left:50%;transform:translateX(-50%);background:#2a1d4a;color:#ffd9a8;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid rgba(255,214,150,.3);white-space:nowrap}
 
 .hint{font-size:13.5px;color:#c9bfe0;opacity:.85;font-weight:600;line-height:1.7}
 .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
@@ -337,7 +337,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
       </div>
       <button class="btn" id="btnWinAgain">العب مرة أخرى</button>
       <div class="row">
-        <button class="btn ghost small" id="btnWinNext" disabled>المرحلة التالية<span class="tag">قريبًا</span></button>
+        <button class="btn ghost small" id="btnWinNext" disabled style="display:none">المرحلة التالية<span class="tag">قريبًا</span></button>
         <button class="btn ghost small" id="btnWinMenu">القائمة</button>
       </div>
     </div>
